@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>𝓟𝓾𝓻𝓮 𝓑𝓵𝓲𝓼𝓼</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+
+        /* STYLE */
+
+        :root {
+            --main-color : #cbb19e;
+            --text-color : #482e1d; 
+            --container-color : #fdf5f0;
+            --bg-color : #fff;
+            --text-alter-color: #27282b;
+            --poppins-font: "Poppins" , sans-serif;
+            --font-family-1: "Raleway" , sans-serif;
+            --font-family-2: "Roboto Slab" , serif;
+        }
+
+
+        /* SHOP */
+
+        * {
+            font-family: var(--poppins-font);
+            margin:0; padding:0;
+            box-sizing: border-box;
+            outline: none; border:none;
+            text-decoration: none;
+            transition: all .2s linear;
+            text-transform: capitalize;
+        }
+        
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: var(--bg-color);
+        }
+
+        
+        
+        .container{
+            max-width: 1200px;
+            margin:0 auto;
+            padding:13rem;
+            margin-top: -8rem;
+        }
+        
+        .container .title {
+            font-size: 3rem;
+            color:var(--text-color);
+            margin-top: -20rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            font-family: var(--font-family-2);
+        }
+
+        .title {
+            position: relative;
+            display: inline-flex;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-family: var(--poppins-font);
+            margin-top: -20rem;
+        }
+
+        .title::after {
+            content: "";
+            position: absolute;
+            right: -17px;
+            width: 40px;
+            height: 100%;
+            bottom: 0;
+            background: #faf0ea; /* Corrected background color */
+            z-index: -1;
+            clip-path: polygon(50% 0%, 83% 12%, 100% 43%, 94% 78%, 68% 100%, 32% 100%, 6% 78%, 0% 43%, 17% 12% ); /* Added closing parenthesis */
+        }
+        
+        .container .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap:2rem;
+            
+        }
+        
+        .container .products-container .product { 
+            text-align: center;
+            padding:3rem 0.5rem;
+            background: var(--container-color);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+            outline: .1rem solid var(--text-color);
+            outline-offset: -1.5rem;
+            cursor: pointer;
+        }
+        
+        .container .products-container .product:hover {
+            outline: .2rem solid var(--text-color);
+            outline-offset: 0;
+        }
+        
+        .container .products-container .product img {
+            height: 25rem;
+        }
+        
+        .container .products-container .product:hover img {
+            transform: scale(.9);
+        }
+        
+        .container .products-container .product h3 {
+            padding:.5rem 0;
+            font-size: 2rem;
+            color:var(--text-color);
+        }
+        
+        .container .products-container .product:hover h3 {
+            color:var(--main-color);
+        }
+        
+        .container .products-container .product .price {
+            font-size: 2rem;
+            color:var(--text-color);
+        }
+        
+        .products-preview {
+            position: fixed;
+            top:0; left:0;
+            min-height: 100vh;
+            width: 100%;
+            background: rgba(0,0,0,.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .products-preview .preview {
+            display: none;
+            padding:2rem;
+            text-align: center;
+            background: var(--container-color);
+            position: relative;
+            margin:2rem;
+            width: 40rem;
+        }
+        
+        .products-preview .preview.active {
+            display: inline-block;
+        }
+        
+        .products-preview .preview img {
+            height: 30rem;
+        }
+        
+        .products-preview .preview .fa-times {
+            position: absolute;
+            top:1rem; right:1.5rem;
+            cursor: pointer;
+            color:#444;
+            font-size: 4rem;
+        }
+        
+        .products-preview .preview .fa-times:hover {
+            transform: rotate(90deg);
+        }
+        
+        .products-preview .preview h3 { 
+            color:var(--text-color);
+            padding:.5rem 0;
+            font-size: 2.5rem;
+        }
+        
+        .products-preview .preview .stars {
+            padding:1rem 0;
+            font-size: 1.7rem;
+        }
+        
+        .products-preview .preview .stars i {
+            color:var(--text-color);
+        }
+        
+        .products-preview .preview .stars span {
+            color:var(--text-color);
+        }
+        
+        .products-preview .preview p { 
+            line-height: 1.5;
+            padding:1rem 0;
+            font-size: 1.6rem;
+            color:var(--text-color);
+        }
+        
+        .products-preview .preview .price {
+            padding:1rem 0;
+            font-size: 2.5rem;
+            color:var(--text-color);
+        }
+        
+        .products-preview .preview .buttons {
+            display: flex;
+            gap:1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .products-preview .preview .buttons a {
+            flex:1 1 16rem;
+            padding:1rem;
+            font-size: 1.8rem;
+            color:var(--text-color);
+            border:.1rem solid var(--text-color);
+        }
+        
+        .products-preview .preview .buttons a.cart {
+            background: var(--text-color);
+            color:#fff;
+        }
+        
+        .products-preview .preview .buttons a.cart:hover {
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+        
+        .products-preview .preview .buttons a.buy:hover {
+            background:var(--text-color);
+            color:#fff;
+        }
+
+
+        /* TABLE */
+
+        table,th,td {
+            border: 1px solid;
+        }
+        
+        .back a:link  {
+            background-color: white;
+            color: black;
+            border: 2px solid green;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            }
+
+        /* .back a:link  {
+            background-color: green;
+            color: white;
+        } */
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+
+        <a href="homepagelogin" class="title">P R O D U C T S </a> 
+        <br><br>
+        <a href="homepagelogin" class="title" style="font-size: medium;">BACK    TO   HOMEPAGE </a>   
+        
+        <div class="products-container">
+
+            <div class="product" data-name="p-1">
+                <img src="{% static 'image/hair_spray.webp' %}" alt="">
+                <h3>{{all_product.0.Product_Name}}</h3>
+                <h3>{{all_product.0.Product_Type}}</h3>
+                <h3>{{all_product.0.Price}}</h3>
+                
+            </div>
+
+            <div class="product" data-name="p-2">
+                <img src="{% static 'image/foundation.jpg' %}" alt="">
+                <h3>{{all_product.1.Product_Name}}</h3>
+                <h3>{{all_product.1.Product_Type}}</h3>
+                <h3>{{all_product.1.Price}}</h3>
+            </div>
+
+            <div class="product" data-name="p-3">
+                <img src="{% static 'image/eyeshadow.jpg' %}" alt="">
+                <h3>{{all_product.2.Product_Name}}</h3>
+                <h3>{{all_product.2.Product_Type}}</h3>
+                <h3>{{all_product.2.Price}}</h3>
+            </div>
+
+            <div class="product" data-name="p-4">
+                <img src="{% static 'image/eyeliner.jpg' %}" alt="">
+                <h3>{{all_product.3.Product_Name}}</h3>
+                <h3>{{all_product.3.Product_Type}}</h3>
+                <h3>{{all_product.3.Price}}</h3>
+            </div>
+
+            <div class="product" data-name="p-5">
+                <img src="{% static 'image/lipgloss.png' %}" alt="">
+                <h3>{{all_product.4.Product_Name}}</h3>
+                <h3>{{all_product.4.Product_Type}}</h3>
+                <h3>{{all_product.4.Price}}</h3>
+            </div>
+
+            <div class="product" data-name="p-6">
+                <img src="{% static 'image/setting_spray.jpeg' %}" alt="">
+                <h3>{{all_product.5.Product_Name}}</h3>
+                <h3>{{all_product.5.Product_Type}}</h3>
+                <h3>{{all_product.5.Price}}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-preview">
+
+        <div class="preview" data-target="p-1">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/hair_spray.webp' %}" alt="">
+            <h3>Fixing Hair Spray</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+            <p>In Low Stock</p>
+            <div class="price">RM18.90</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+        
+        <div class="preview" data-target="p-2">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/foundation.jpg' %}" alt="">
+            <h3>Foundation Alha Alpha</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+            <p>Provides a base for makeup, evens out skin tone, and can offer various levels of coverage from light to full.</p>
+            <div class="price">RM49.50</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+
+        <div class="preview" data-target="p-3">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/eyeshadow.jpg' %}" alt="">
+            <h3>Eyeshadow</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+             <p>Adds color and dimension to the eyelids, available in a variety of finishes such as matte, shimmer, and metallic.</p>
+            <div class="price">RM70.00</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+
+        <div class="preview" data-target="p-4">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/eyeliner.jpg' %}" alt="">
+            <h3>Eyeliner</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+            <p>Defines the eyes, can create various looks from subtle to dramatic.</p>
+            <div class="price">RM27.87</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+
+        <div class="preview" data-target="p-5">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/lipgloss.png' %}" alt="">
+            <h3>Lip Gloss</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+            <p>Adds shine and subtle color to the lips, often moisturizing.</p>
+            <div class="price">RM21.90</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+
+        <div class="preview" data-target="p-6">
+            <i class="fas fa-times"></i>
+            <img src="{% static 'image/setting_spray.jpeg' %}" alt="">
+            <h3>Setting Spray</h3>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>( 250 )</span>
+            </div>
+            <p>Used to set makeup in place, reduce shine, and prolong wear time</p>
+            <div class="price">RM41.00</div>
+            <div class="buttons">
+                <a href="/PureBliss/order/neworderpage" class="buy">buy now</a>
+            </div>
+        </div>
+    </div>
+
+    <script> 
+        let preveiwContainer = document.querySelector('.products-preview');
+        let previewBox = preveiwContainer.querySelectorAll('.preview');
+
+        document.querySelectorAll('.products-container .product').forEach(product =>{
+        product.onclick = () =>{
+            preveiwContainer.style.display = 'flex';
+            let name = product.getAttribute('data-name');
+            previewBox.forEach(preview =>{
+            let target = preview.getAttribute('data-target');
+            if(name == target){
+                preview.classList.add('active');
+            }
+            });
+        };
+        });
+
+        previewBox.forEach(close =>{
+        close.querySelector('.fa-times').onclick = () =>{
+            close.classList.remove('active');
+            preveiwContainer.style.display = 'none';
+        };
+        });
+    </script>
+</body>
+</html>
